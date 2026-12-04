@@ -1,6 +1,3 @@
-FROM nginx:1.31.6-alpine-slim
-RUN apk upgrade --no-cache
+FROM nginx:1.31.10-alpine
 
 COPY . /usr/share/nginx/html
-
-EXPOSE 8080
