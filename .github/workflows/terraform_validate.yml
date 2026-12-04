@@ -46,7 +46,7 @@ jobs:
           output_format: cli
           # CKV2_AWS_19 does not recognise EIPs attached to NAT gateways.
           # CKV_AWS_39 intentionally enable public access and restricted to specific CIDRs.
-          skip_check: CKV2_AWS_19, CKV_AWS_39
+          skip_check: "CKV2_AWS_19,CKV_AWS_39"
           soft_fail: false
 
   plan:
@@ -77,6 +77,7 @@ jobs:
 
       - name: Initialise Terraform with S3 Backend
         run: terraform init -input=false
-
       - name: Preview Infrastructure Changes
+        env:
+          TF_VAR_eks_api_public_access_cidrs: ${{ secrets.EKS_API_PUBLIC_ACCESS_CIDRS }}
         run: terraform plan -input=false -no-color -lock-timeout=60s
