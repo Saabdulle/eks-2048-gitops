@@ -45,7 +45,8 @@ jobs:
           framework: terraform
           output_format: cli
           # CKV2_AWS_19 does not recognise EIPs attached to NAT gateways.
-          skip_check: CKV2_AWS_19
+          # CKV_AWS_39 intentionally enable public access and restricted to specific CIDRs.
+          skip_check: CKV2_AWS_19, CKV_AWS_39
           soft_fail: false
 
   plan:
