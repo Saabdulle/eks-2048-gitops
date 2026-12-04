@@ -90,5 +90,10 @@ jobs:
         run: terraform init -input=false
       - name: Preview Infrastructure Changes
         env:
-          TF_VAR_eks_api_public_access_cidrs: ${{ secrets.EKS_API_PUBLIC_ACCESS_CIDRS }}
-        run: terraform plan -input=false -no-color -lock-timeout=60s
+          TF_VAR_eks_api_public_access_cidrs: ${{ secrets.TF_EKS_API_PUBLIC_ACCESS_CIDRS }}
+        run: |
+          if [ -z "$TF_VAR_eks_api_public_access_cidrs" ]; then
+            echo "Missing GitHub secret TF_EKS_API_PUBLIC_ACCESS_CIDRS" >&2
+            exit 1
+          fi
+          terraform plan -input=false -no-color -lock-timeout=60s
