@@ -38,6 +38,17 @@ jobs:
 
       - name: Validate Terraform
         run: terraform validate
+
+      - name: Supply EKS API CIDRs to Checkov
+        env:
+          EKS_API_CIDRS: ${{ secrets.TF_EKS_API_PUBLIC_ACCESS_CIDRS }}
+        run: |
+          if [ -z "$EKS_API_CIDRS" ]; then
+            echo "TF_EKS_API_PUBLIC_ACCESS_CIDRS is missing or empty"
+            exit 1
+          fi
+          printf 'eks_api_public_access_cidrs = %s\n' "$EKS_API_CIDRS" \
+            > checkov-ci.auto.tfvars
       - name: Checkov to Scan Terraform 
         uses: bridgecrewio/checkov-action@v12.1347.0
         with:
