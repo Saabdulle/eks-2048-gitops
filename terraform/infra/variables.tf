@@ -33,4 +33,4 @@ variable "cluster_name" {
 variable "eks_api_public_access_cidrs" {
   description = "List of CIDR blocks allowed to access the EKS API server"
   type        = list(string)
-  }
+}
