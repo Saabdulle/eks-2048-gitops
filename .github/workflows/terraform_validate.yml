@@ -38,6 +38,17 @@ jobs:
 
       - name: Validate Terraform
         run: terraform validate
+
+      - name: Supply EKS API CIDRs to Checkov
+        env:
+          EKS_API_CIDRS: ${{ secrets.TF_EKS_API_PUBLIC_ACCESS_CIDRS }}
+        run: |
+          if [ -z "$EKS_API_CIDRS" ]; then
+            echo "TF_EKS_API_PUBLIC_ACCESS_CIDRS is missing or empty"
+            exit 1
+          fi
+          printf 'eks_api_public_access_cidrs = %s\n' "$EKS_API_CIDRS" \
+            > checkov-ci.auto.tfvars
       - name: Checkov to Scan Terraform 
         uses: bridgecrewio/checkov-action@v12.1347.0
         with:
@@ -45,7 +56,8 @@ jobs:
           framework: terraform
           output_format: cli
           # CKV2_AWS_19 does not recognise EIPs attached to NAT gateways.
-          skip_check: CKV2_AWS_19
+          # CKV_AWS_39 intentionally enable public access and restricted to specific CIDRs.
+          skip_check: "CKV2_AWS_19,CKV_AWS_39"
           soft_fail: false
 
   plan:
@@ -76,6 +88,7 @@ jobs:
 
       - name: Initialise Terraform with S3 Backend
         run: terraform init -input=false
-
       - name: Preview Infrastructure Changes
+        env:
+          TF_VAR_eks_api_public_access_cidrs: ${{ secrets.EKS_API_PUBLIC_ACCESS_CIDRS }}
         run: terraform plan -input=false -no-color -lock-timeout=60s
