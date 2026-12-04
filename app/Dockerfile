@@ -1,4 +1,8 @@
-FROM ghcr.io/nginx/nginx-unprivileged:1.30.7-alpine-slim
+FROM nginx:1.31.6-alpine
+
+USER root
+RUN apk upgrade --no-cache
+USER 101.
 
 COPY . /usr/share/nginx/html
 

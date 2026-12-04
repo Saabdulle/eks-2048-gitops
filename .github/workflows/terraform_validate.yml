@@ -44,7 +44,7 @@ jobs:
           directory: terraform/infra
           framework: terraform
           output_format: cli
-          # CKV2_AWS_19 does not recognize EIPs attached to NAT gateways.
+          # CKV2_AWS_19 does not recognise EIPs attached to NAT gateways.
           skip_check: CKV2_AWS_19
           soft_fail: false
 
