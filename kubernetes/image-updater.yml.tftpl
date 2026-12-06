@@ -12,9 +12,9 @@ spec:
         - alias: game2048
           imageName: "${ecr_repository_uri}"
           commonUpdateSettings:
-            forceUpdate: true
             updateStrategy: newest-build
             allowTags: "regexp:^[0-9a-f]{40}$"
+            forceUpdate: true
           manifestTargets:
             helm:
               name: image.repository

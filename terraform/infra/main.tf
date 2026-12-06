@@ -26,6 +26,6 @@ module "cert_manager" {
 }
 
 module "argocd_image_updater" {
-  source = "./modules/image-updater"
-
+  source     = "./modules/image-updater"
+  depends_on = [module.eks]
 }
