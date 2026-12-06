@@ -20,4 +20,5 @@ private_subnet_cidrs = [
 ]
 repository_name = "eks-2048"
 cluster_name    = "eks-2048"
+
 chart_version = "v1.21.3"
