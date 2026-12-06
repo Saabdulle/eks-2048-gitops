@@ -9,9 +9,10 @@ spec:
   applicationRefs:
     - namePattern: game-2048
       images:
-        - alias: game-2048
+        - alias: game2048
           imageName: "${ecr_repository_uri}"
           commonUpdateSettings:
+            forceUpdate: true
             updateStrategy: newest-build
             allowTags: "regexp:^[0-9a-f]{40}$"
           manifestTargets:
