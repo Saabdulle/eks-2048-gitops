@@ -4,6 +4,10 @@ terraform {
       source  = "hashicorp/aws"
       version = "~> 6.0"
     }
+    helm = {
+      source  = "hashicorp/helm"
+      version = "~> 3.0"
+    }
   }
 }
 
@@ -15,5 +19,11 @@ provider "aws" {
       Project    = "eks-2048-gitops",
       managed_by = "terraform"
     }
+  }
+}
+
+provider "helm" {
+  kubernetes = {
+    config_path = pathexpand("~/.kube/config")
   }
 }

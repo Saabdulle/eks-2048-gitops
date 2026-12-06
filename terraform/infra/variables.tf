@@ -34,3 +34,7 @@ variable "eks_api_public_access_cidrs" {
   description = "List of CIDR blocks allowed to access the EKS API server"
   type        = list(string)
 }
+variable "chart_version" {
+  description = "Version of the Helm chart to deploy"
+  type        = string
+}

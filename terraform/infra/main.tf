@@ -18,3 +18,9 @@ module "eks" {
   private_subnet_ids      = module.vpc.private_subnet_ids
   api_public_access_cidrs = var.eks_api_public_access_cidrs
 }
+
+module "cert_manager" {
+  source = "./modules/cert-manager"
+
+  chart_version = var.chart_version
+}
