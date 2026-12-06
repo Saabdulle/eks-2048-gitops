@@ -24,3 +24,8 @@ module "cert_manager" {
 
   chart_version = var.chart_version
 }
+
+module "argocd_image_updater" {
+  source = "./modules/image-updated"
+
+}
