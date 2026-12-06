@@ -5,5 +5,5 @@
 *.tfstate.*
 *.tfplan
 *local.auto.tfvars
-/helm/eks-values.yml
+
 .env

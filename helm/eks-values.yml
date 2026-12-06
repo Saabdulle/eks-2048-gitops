@@ -1,3 +1,1 @@
-image:
-  repository: 
-  tag: 
+containerPort: 80
