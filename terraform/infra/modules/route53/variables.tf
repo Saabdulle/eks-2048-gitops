@@ -8,3 +8,11 @@ variable "create_zone" {
   type        = bool
   default     = false
 }
+variable "ingress_load_balancer_dns_name" {
+  description = "DNS name of the ingress load balancer."
+  type        = string
+}
+variable "ingress_load_balancer_zone_id" {
+  description = "Zone ID of the ingress load balancer."
+  type        = string
+}
