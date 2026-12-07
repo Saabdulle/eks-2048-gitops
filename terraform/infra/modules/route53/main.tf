@@ -10,3 +10,15 @@ resource "aws_route53_zone" "this" {
 
   name = var.zone_name
 }
+
+resource "aws_route53_record" "eks_ingress" {
+  zone_id = var.create_zone ? aws_route53_zone.this[0].zone_id : data.aws_route53_zone.existing[0].zone_id
+  name    = var.zone_name
+  type    = "A"
+
+  alias {
+    name                   = var.ingress_load_balancer_dns_name
+    zone_id                = var.ingress_load_balancer_zone_id
+    evaluate_target_health = false
+  }
+}
