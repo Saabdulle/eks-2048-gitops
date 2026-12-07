@@ -3,7 +3,7 @@ set -euo pipefail
 source ./.env
 
 : "${AWS_ACCOUNT_ID:?Set AWS_ACCOUNT_ID in .env}"
-: "${IMAGE_TAG:?Set IMAGE_TAG in .env}"
+
 
 IMAGE="${AWS_ACCOUNT_ID}.dkr.ecr.eu-west-2.amazonaws.com/eks-2048:${IMAGE_TAG}"
 
