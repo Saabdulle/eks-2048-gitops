@@ -86,7 +86,7 @@ resource "aws_eks_node_group" "this" {
 
   scaling_config {
     min_size     = 2
-    desired_size = 2
+    desired_size = 3
     max_size     = 3
   }
 
