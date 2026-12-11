@@ -21,7 +21,7 @@ kubectl get nodes
 kubectl -n cert-manager rollout status deployment/cert-manager --timeout=120s
 kubectl apply -f kubernetes/cert-manager.yml
 kubectl wait --for=condition=Ready \
-  clusterissuer/letsencrypt-staging --timeout=120s
+  clusterissuer/letsencrypt-prod --timeout=120s
 
 helm upgrade --install nginx-ingress oci://ghcr.io/nginx/charts/nginx-ingress \
   --namespace nginx-ingress \
@@ -34,6 +34,8 @@ kubectl create namespace argocd --dry-run=client -o yaml | kubectl apply -f -
 kubectl apply -n argocd --server-side --force-conflicts \
   -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
 kubectl -n argocd rollout status deployment/argocd-server --timeout=5m
+kubectl -n argocd port-forward svc/argocd-server 8080:443 >/dev/null &
+ARGOCD_PF_PID=$!
 
 envsubst '${ECR_REPOSITORY_URI} ${IMAGE_TAG}' \
   < kubernetes/application.yml | kubectl apply -f -
@@ -41,17 +43,4 @@ envsubst '${ECR_REPOSITORY_URI} ${IMAGE_TAG}' \
 kubectl -n nginx-ingress get svc nginx-ingress-controller
 kubectl -n argocd get application game-2048
 
-if [[ -t 1 && -z "${CI:-}" ]]; then
-  ARGOCD_PASSWORD=$(kubectl -n argocd get secret argocd-initial-admin-secret \
-    --ignore-not-found \
-    -o go-template='{{.data.password | base64decode}}')
-
-  if [[ -n "$ARGOCD_PASSWORD" ]]; then
-    printf '\nArgo CD username: admin\nArgo CD initial password: %s\n' \
-      "$ARGOCD_PASSWORD"
-  else
-    printf '\nArgo CD initial password secret is absent. Use your existing password.\n'
-  fi
-
-  unset ARGOCD_PASSWORD
-fi
+printf "Argo CD Password:  $(kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d; echo) \n"
