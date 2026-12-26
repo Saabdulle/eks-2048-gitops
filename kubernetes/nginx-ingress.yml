@@ -6,3 +6,8 @@ controller:
   reportIngressStatus:
     enable: true
     externalService: nginx-ingress-controller
+
+prometheus:
+  create: true
+  service:
+    create: true
