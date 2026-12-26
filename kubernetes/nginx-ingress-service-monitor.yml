@@ -1,0 +1,14 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: nginx-ingress
+  namespace: nginx-ingress
+  labels:
+    release: kube-prometheus-stack
+spec:
+  selector:
+    matchLabels:
+      service: nginx-ingress-prometheus-service
+  endpoints:
+    - port: prometheus
+      path: /metrics
