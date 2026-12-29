@@ -49,8 +49,10 @@ kubectl apply -f kubernetes/nginx-ingress-service-monitor.yml
 kubectl -n nginx-ingress get svc,servicemonitor
 kubectl -n argocd get applications
 
-kubectl -n argocd port-forward svc/argocd-server 8080:443 >/dev/null &
+# kubectl -n argocd port-forward svc/argocd-server 8080:443 >/dev/null &
 ARGOCD_PF_PID=$!
+
+kubectl apply -f argocd/prometheus.yml
 
 printf 'Argo CD Password: '
 kubectl -n argocd get secret argocd-initial-admin-secret \
